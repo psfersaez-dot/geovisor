@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geovisor de las Principales Playas de Panamá</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+    body{
+        margin:0;
+        padding:0;
+        font-family: Arial, sans-serif;
+    }
+
+    #map{
+        width:100%;
+        height:100vh;
+    }
+
+    .titulo{
+        position:absolute;
+        top:10px;
+        left:50px;
+        z-index:1000;
+        background:white;
+        padding:10px;
+        border-radius:5px;
+        box-shadow:0 0 5px rgba(0,0,0,0.3);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="titulo">
+    <h3>Geovisor de las Principales Playas de Panamá</h3>
+</div>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+// Crear mapa
+var map = L.map('map').setView([8.5, -80.0], 7);
+
+// Capa base
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap'
+}).addTo(map);
+
+// Datos de playas
+var playas = [
+    {
+        nombre: "Playa Venao",
+        coord: [7.430, -80.187],
+        descripcion: "Famosa playa para surf en Los Santos."
+    },
+    {
+        nombre: "Playa Blanca",
+        coord: [8.350, -80.150],
+        descripcion: "Una de las playas más visitadas del Pacífico."
+    },
+    {
+        nombre: "Santa Catalina",
+        coord: [7.630, -81.260],
+        descripcion: "Destino ideal para surf y buceo."
+    },
+    {
+        nombre: "Las Lajas",
+        coord: [8.170, -81.870],
+        descripcion: "Extensa playa en Chiriquí."
+    },
+    {
+        nombre: "Playa Estrella",
+        coord: [9.420, -82.280],
+        descripcion: "Playa caribeña famosa por sus estrellas de mar."
+    },
+    {
+        nombre: "Red Frog Beach",
+        coord: [9.260, -82.180],
+        descripcion: "Playa turística de Bocas del Toro."
+    },
+    {
+        nombre: "Isla Taboga",
+        coord: [8.790, -79.560],
+        descripcion: "La isla de las flores, cerca de Ciudad de Panamá."
+    },
+    {
+        nombre: "San Blas",
+        coord: [9.570, -78.900],
+        descripcion: "Archipiélago con playas paradisíacas."
+    }
+];
+
+// Agregar marcadores
+playas.forEach(function(playa){
+
+    L.marker(playa.coord)
+        .addTo(map)
+        .bindPopup(
+            "<b>" + playa.nombre + "</b><br>" +
+            playa.descripcion
+        );
+
+});
+
+// Escala gráfica
+L.control.scale().addTo(map);
+
+</script>
+
+</body>
+</html>
